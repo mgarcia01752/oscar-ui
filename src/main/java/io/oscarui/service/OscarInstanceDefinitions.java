@@ -31,22 +31,40 @@ final class OscarInstanceDefinitions {
             return null;
         }
         var definition = resolve(type, registry,
-                node.tlvPath().subList(0, node.tlvPath().size() - 1), node.tlvName());
+                node.tlvPath().subList(0, node.tlvPath().size() - 1), node.tlvName().equals("UnknownTLV")
+                        ? "UnknownTLV" + node.tlvPath().getLast() : node.tlvName());
         return definition != null && definition.path().equals(node.tlvPath()) ? definition : null;
     }
 
     static TlvDefinition opaque(FileType type, TlvRegistry registry, List<Integer> parent, String name) {
         if (type.id() != ConfigurationFile.DOCSIS_VER_31 && type.id() != ConfigurationFile.DOCSIS_VER_40
-                || registry.find(parent) == null) {
+                || !parent.isEmpty() && registry.find(parent) == null) {
             return null;
         }
-        var metadata = DocsisVendorExtension.rawDefinition(registry.template(parent), name);
-        if (metadata == null) {
+        org.json.JSONObject metadata;
+        if (parent.isEmpty()) {
+            // Internal lookup key, e.g. UnknownTLV242; displayed names remain generic.
+            // OSCAR validates the numeric range and rejects known/reserved aliases.
+            if (!name.matches("UnknownTLV[0-9]{1,3}")) {
+                return null;
+            }
+            int identifier = Integer.parseInt(name.substring("UnknownTLV".length()));
+            if (registry.find(List.of(identifier)) != null) {
+                return null;
+            }
+            var dictionary = new com.comcast.oscar.dictionary.TlvDictionary(type.family().equals("docsis40")
+                    ? com.comcast.oscar.dictionary.TlvDictionary.DOCSIS_40_DICTIONARY_TABLE_NAME
+                    : com.comcast.oscar.dictionary.TlvDictionary.DOCSIS_DICTIONARY_TABLE_NAME);
+            metadata = dictionary.getTlvDefinition(identifier);
+        } else {
+            metadata = DocsisVendorExtension.rawDefinition(registry.template(parent), name);
+        }
+        if (metadata == null || metadata.isEmpty()) {
             return null;
         }
         var path = new ArrayList<>(parent);
         path.add(metadata.getInt(Dictionary.TYPE));
-        return new TlvDefinition(path, metadata.getString(Dictionary.TLV_NAME),
+        return new TlvDefinition(path, "UnknownTLV",
                 metadata.getString(Dictionary.DATA_TYPE), metadata.getInt(Dictionary.LENGTH_MIN),
                 metadata.getInt(Dictionary.LENGTH_MAX), metadata.getInt(Dictionary.BYTE_LENGTH),
                 metadata.getString(Dictionary.SUPPORTED_VERSIONS), UNRESTRICTED_INSTANCES,

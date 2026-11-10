@@ -13,10 +13,10 @@ hexadecimal payloads in regular DOCSIS files. Enter payload bytes only, without
 the outer type and length. OSCAR validates hex syntax and the 254-byte maximum;
 it does not interpret the embedded service contents.
 
-## Vendor-specific DOCSIS extensions
+## Unknown and vendor-specific DOCSIS fields
 
 When opening a binary file, vendor-defined children of TLV 43 appear as
-`UnknownTLV242`, for example, with their numeric Type and hexadecimal payload.
+`UnknownTLV`, with their numeric Type and hexadecimal payload.
 Select an existing raw child and use **Edit TLV** to change its payload. Enter
 hex bytes such as `01:02:AB`; do not include the type or length. OSCAR preserves
 child order and repeated instances and validates the enclosing structure.
@@ -185,3 +185,9 @@ SNMP binary import remains unsupported; this fix does not remove that limit.
 ![Edit the OID, Type, and Value separately using synthetic lab data.](../images/user-guide/snmp-fields-dark.png)
 
 Edit the OID, Type, and Value separately using synthetic lab data.
+
+Unknown DOCSIS root fields and children of known containers use the same display
+name. Text retains the type separately, for example `UnknownTLV 7 "01";`.
+OSCAR preserves their payload and continues decoding the next field. Damaged
+framing still fails, and the UI requires a lossless round trip before opening.
+This requires the OSCAR update that introduces the generic UnknownTLV syntax.

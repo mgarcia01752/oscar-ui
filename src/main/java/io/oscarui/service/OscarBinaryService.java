@@ -62,15 +62,29 @@ public final class OscarBinaryService {
             // Binary payloads need not be UTF-8.
         }
         var types = documents.types();
-        // Try complete, lossless decodes, including nested TLVs, in compatibility order.
+        // Prefer the DOCSIS catalog that recognizes more of a lossless decode.
+        Document opaqueCandidate = null;
+        int fewestUnknown = Integer.MAX_VALUE;
         for (String header : List.of("Docsis", "Docsis-4.0", "DPoE",
                 "PacketCable-1.0", "PacketCable-1.5", "PacketCable-2.0")) {
+            if (!header.startsWith("Docsis") && opaqueCandidate != null) {
+                return opaqueCandidate;
+            }
             var candidateType = types.stream().filter(entry -> entry.header().equals(header)).findFirst();
             if (candidateType.isEmpty()) {
                 continue;
             }
-            try { return decode(path, bytes, candidateType.get()); }
-            catch (InspectionException ignored) { /* Try the next catalog. */ }
+            try {
+                Document decoded = decode(path, bytes, candidateType.get());
+                int unknown = unknownCount(decoded.root());
+                if (unknown == 0) {
+                    return decoded;
+                }
+                if (unknown < fewestUnknown) {
+                    opaqueCandidate = decoded;
+                    fewestUnknown = unknown;
+                }
+            } catch (InspectionException ignored) { /* Try the next catalog. */ }
         }
         throw new InspectionException("Cannot identify a supported configuration without losing TLV data. "
                 + "The file may be truncated or contain unsupported TLVs.", BinaryFailureReport.create(bytes, null));
@@ -301,6 +315,11 @@ public final class OscarBinaryService {
         }
     }
 
+    private static int unknownCount(OscarDocumentService.Node node) {
+        return (node.tlvName().equals("UnknownTLV") ? 1 : 0)
+                + node.childTlvs().stream().mapToInt(OscarBinaryService::unknownCount).sum();
+    }
+
     private Document decode(Path path, byte[] bytes, FileType configurationType) throws InspectionException {
         var stage = SessionDiagnostics.Stage.BINARY_FRAMING;
         try {
@@ -310,7 +329,8 @@ public final class OscarBinaryService {
             List<String> original = payloads(bytes, lengthFieldBytesByTlvType);
             for (String entry : original) {
                 int identifier = Integer.parseInt(entry.substring(0, 2), 16);
-                if (!dictionary.getTopLevelTLV().contains(identifier)) {
+                if (!dictionary.getTopLevelTLV().contains(identifier)
+                        && dictionary.getTlvDefinition(identifier).isEmpty()) {
                     throw new InspectionException("Unknown binary TLV; editable import would lose data.");
                 }
                 String name = dictionary.getTlvDefinition(identifier).getString("TlvName");

@@ -466,3 +466,8 @@ See [Windows update architecture](../architecture/windows-updates.md).
   source and Java formatting. Windows installer tests check the staged sidecar.
 - Validate shared coding-style and release-QA skills through canonical, Codex and
   Claude discovery paths after changing the shared-configuration requirement.
+
+- With the updated OSCAR JAR, open synthetic unknown root and nested DOCSIS
+  fields, including 202.2.7. Verify generic UnknownTLV rows, original numeric
+  paths, empty/repeated payload preservation and editing without type changes.
+  Confirm malformed framing fails and source files remain unchanged.

@@ -58,7 +58,7 @@ class BinaryOpeningTest {
                 HexFormat.of().parseHex("1803290101ff00"));
         assertEquals("Docsis", binary.openAuto(shared).configurationType().header());
         assertEquals("Docsis-4.0", binary.open(shared, type("Docsis-4.0")).configurationType().header());
-        for (String hex : List.of("03", "fa0101ff00", "1803290201ff00")) {
+        for (String hex : List.of("03", "1803290201ff00")) {
             Path broken = Files.write(temporary.resolve("broken.bin"), HexFormat.of().parseHex(hex));
             assertThrows(InspectionException.class, () -> binary.openAuto(broken));
         }
@@ -115,8 +115,8 @@ class BinaryOpeningTest {
         }
     }
 
-    @Test void rejectsMalformedUnknownEmptyOversizedAndTextInputs() throws Exception {
-        for (String hex : List.of("", "03", "0302ff", "fa0101ff00", "030101ff01", "000000")) {
+    @Test void rejectsMalformedEmptyOversizedAndTextInputs() throws Exception {
+        for (String hex : List.of("", "03", "0302ff", "030101ff01", "000000")) {
             Path source = Files.write(temporary.resolve("invalid.bin"), HexFormat.of().parseHex(hex));
             assertThrows(InspectionException.class, () -> binary.open(source, type("Docsis")));
         }

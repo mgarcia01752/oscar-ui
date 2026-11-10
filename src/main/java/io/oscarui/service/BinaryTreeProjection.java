@@ -34,6 +34,10 @@ final class BinaryTreeProjection {
                 int tlvTypeCode = Byte.toUnsignedInt(encoded[byteOffset]);
                 var definition = registry.find(List.of(tlvTypeCode));
                 if (definition == null) {
+                    definition = OscarInstanceDefinitions.opaque(source.configurationType(), registry,
+                            List.of(), "UnknownTLV" + tlvTypeCode);
+                }
+                if (definition == null) {
                     throw new InspectionException("OSCAR encoded an unmapped TLV.");
                 }
                 int endOffset = CertificateInput.encodedEnd(encoded, byteOffset, definition);

@@ -1037,7 +1037,7 @@ vendor children to the shared registry or invent vendor semantics.
 
 Text-tree resolution, binary projection, definition help and scalar editing use
 the same adapter. Name and path together identify opaque instances: a private
-`UnknownTLV1` must not resolve to the standard general-extension definition at 43.1,
+`UnknownTLV 1 "AB";` must not resolve to the standard general-extension definition at 43.1,
 and raw bytes at a known container number must remain a scalar. Raw rows support
 editing/deletion and retain source offsets, repeated instances and original-file
 protection. Add remains a registry-based list; this change does not add arbitrary
@@ -1095,3 +1095,18 @@ URL override or duplicated fallback URL is introduced. Redirect-host allowlists
 remain separate security policy. Test fixtures may spell out expected URLs and
 historical asset names; human-readable Markdown hyperlinks remain explicit and
 must be maintained consistently with the central settings.
+
+### Generic opaque DOCSIS instances
+
+The OSCAR unknown-field update exports `UnknownTLV <type> "<hex>";` for
+unknown root fields and children of known containers. The row name stays
+`UnknownTLV`, while the numeric type/path and payload remain independent.
+The adapter resolves numeric identity through OSCAR instance metadata; it does
+not register guessed semantics. Binary projection supports these root instances,
+and scalar replacement skips the type operand so editing cannot alter identity.
+The byte-for-byte payload comparison remains mandatory for editable import.
+Release requires the corresponding updated OSCAR JAR, not only a UI rebuild.
+
+Automatic detection compares the lossless DOCSIS candidates and prefers fewer
+opaque fields; ties retain DOCSIS compatibility order. This prevents a known
+DOCSIS 4.0 field from being mistaken for an unknown DOCSIS 3.1 field.

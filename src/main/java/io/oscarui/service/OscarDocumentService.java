@@ -414,7 +414,8 @@ public final class OscarDocumentService {
         }
         if (!definition.equals(registry.find(definition.path()))
                 && !definition.equals(OscarInstanceDefinitions.opaque(configurationType, registry,
-                        definition.parent(), definition.name()))) {
+                        definition.parent(), definition.name().equals("UnknownTLV")
+                                ? "UnknownTLV" + definition.path().getLast() : definition.name()))) {
             return "Unmapped catalog entry";
         }
         if (configurationType.family().equals("docsis40")) {
@@ -508,7 +509,8 @@ public final class OscarDocumentService {
             } catch (NumberFormatException error) { return "Enter an integer value"; }
         }
         try {
-            var probe = parser(definition.name() + " " + supplied + ";");
+            var probe = parser((definition.name().equals("UnknownTLV")
+                    ? "UnknownTLV" + definition.path().getLast() : definition.name()) + " " + supplied + ";");
             var parsed = probe.startTLV();
             if (probe.getTokenStream().LA(1) != Token.EOF || parsed.tlv() == null) {
                 return "Enter a single scalar value";
@@ -685,7 +687,11 @@ public final class OscarDocumentService {
         // Ordinary scalar values occupy one token; SNMP values span the OID,
         // type, and quoted value up to the statement terminator.
         var tokens = parser(document.text().substring(node.sourceStartOffset(), node.sourceEndExclusive())).getTokenStream();
-        Token token = tokens.LT(2);
+        boolean opaqueStatement = tokens.LT(1).getText().equals("UnknownTLV");
+        Token token = tokens.LT(opaqueStatement ? 3 : 2);
+        if (opaqueStatement && !supplied.startsWith("\"")) {
+            supplied = com.comcast.oscar.utilities.TlvTextString.quote(supplied);
+        }
         if (supplied.equals(token.getText())) {
             return document;
         }
@@ -1019,8 +1025,10 @@ public final class OscarDocumentService {
 
     private Node node(ParserRuleContext context, List<Integer> parent, FileType configurationType, String text, boolean reference) {
         String name = context.getStart().getText();
+        boolean opaque = name.equals("UnknownTLV");
+        String lookupName = opaque ? name + context.getChild(1).getText() : name;
         var registry = catalogsByFamily.get(new RegistryFamily(configurationType.family())).registry();
-        var definition = OscarInstanceDefinitions.resolve(configurationType, registry, parent, name);
+        var definition = OscarInstanceDefinitions.resolve(configurationType, registry, parent, lookupName);
         boolean namedPlaceholder = false;
         if (definition == null) {
             String statement = text.substring(context.getStart().getStartIndex(), context.getStop().getStopIndex()).strip();
@@ -1039,6 +1047,9 @@ public final class OscarDocumentService {
         int sourceEndExclusive = context.getStop().getStopIndex() + 1;
         int terminatorOffset = sourceEndExclusive - 1;
         String value = text.substring(context.getStart().getStopIndex() + 1, sourceEndExclusive - 1).strip();
+        if (opaque) {
+            value = context.getChild(2).getText();
+        }
         if (context instanceof tlvParser.SnmpContext snmp) {
             terminatorOffset = snmp.SEMICOLON().getSymbol().getStartIndex();
             sourceEndExclusive = terminatorOffset + 1;

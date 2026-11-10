@@ -17,11 +17,11 @@ import org.junit.jupiter.api.io.TempDir;
 
 class OscarBinaryServiceTest {
     @Test void failedBinaryOpenIncludesSafeDiagnosticsAndPreservesBytes() throws Exception {
-        byte[] bytes = {(byte) 200, 6, 83, 69, 67, 82, 69, 84, (byte) 255};
+        byte[] bytes = {(byte) 200, 8, 83, 69, 67, 82, 69, 84, (byte) 255};
         Path file = Files.write(temporary.resolve("unknown.bin"), bytes);
         var failure = assertThrows(InspectionException.class, () -> binary.openAuto(file));
         assertNotNull(failure.binaryReport());
-        assertTrue(failure.binaryReport().contains("UNKNOWN_TYPE"));
+        assertTrue(failure.binaryReport().contains("TRUNCATED_VALUE"));
         assertTrue(failure.binaryReport().contains("not identified"));
         assertFalse(failure.binaryReport().contains("SECRET"));
         assertFalse(failure.binaryReport().contains("534543524554"));
