@@ -3,9 +3,9 @@
 # SPDX-License-Identifier: Apache-2.0
 set -euo pipefail
 ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/../.." && pwd)"
-VERSION=3.7.6
-COMMIT=3d2ba01dc86cc6d9b6c1ced5999f5057ac8b7f12
-SHA256=66e758e2ecec3a823665ae7aa62a2a20be791a1ad7db26bbcd43d55186dd3f37
+VERSION=3.7.8
+COMMIT=d7fe83035ffa8b5017893c60d09981cdebc010c9
+SHA256=5a3062c1a313d448c74002e6a18e6d561f5813a78bffab4ecd65723013e5fc76
 RELEASE="${ROOT}/.tools/oscar-${VERSION}"
 mkdir -p "$RELEASE"
 curl --fail --location --retry 2 "$(python3 "$ROOT/scripts/build/release_config.py" url oscar)/releases/download/v${VERSION}/oscar-thin.jar" -o "$RELEASE/oscar-thin.jar.download"

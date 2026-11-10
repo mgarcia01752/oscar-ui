@@ -3,9 +3,9 @@
 $ErrorActionPreference = 'Stop'
 $Root = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
 $ReleaseConfig = Get-Content "$Root/src/main/resources/release.properties" -Raw | ConvertFrom-StringData
-$Version = '3.7.6'
-$Commit = '3d2ba01dc86cc6d9b6c1ced5999f5057ac8b7f12'
-$Sha256 = '66e758e2ecec3a823665ae7aa62a2a20be791a1ad7db26bbcd43d55186dd3f37'
+$Version = '3.7.8'
+$Commit = 'd7fe83035ffa8b5017893c60d09981cdebc010c9'
+$Sha256 = '5a3062c1a313d448c74002e6a18e6d561f5813a78bffab4ecd65723013e5fc76'
 $Release = "$Root/.tools/oscar-$Version"
 New-Item -ItemType Directory -Force -Path $Release | Out-Null
 Invoke-WebRequest -Uri ($ReleaseConfig['github.web'] + "/" + $ReleaseConfig['oscar.repository'] + "/releases/download/v$Version/oscar-thin.jar") -OutFile "$Release/oscar-thin.jar.download"
