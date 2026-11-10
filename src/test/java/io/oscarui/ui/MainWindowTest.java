@@ -57,8 +57,14 @@ class MainWindowTest {
             action(window, "editTlv").trigger();
             await(() -> window.completed() && window.currentDocument() != original);
             assertCallback();
-            assertEquals("01:02", window.currentDocument().root().childTlvs().getFirst()
-                    .childTlvs().getLast().encodedValueText());
+            var edited = window.currentDocument();
+            var raw = edited.root().childTlvs().getFirst().childTlvs().getLast();
+            assertEquals("UnknownTLV", raw.tlvName());
+            assertEquals(java.util.List.of(43, 242), raw.tlvPath());
+            assertEquals("\"01:02\"", raw.encodedValueText());
+            assertArrayEquals(java.util.HexFormat.of().parseHex("2b0908030005caf2020102"),
+                    new com.comcast.oscar.configurationfile.ConfigurationFileImport(
+                            new StringBuilder(edited.text())).toByteArray());
             assertArrayEquals(bytes, Files.readAllBytes(file));
         } finally {
             window.dispose();
