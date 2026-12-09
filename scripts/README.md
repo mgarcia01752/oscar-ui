@@ -94,7 +94,7 @@ It is launched by the Update UI, waits for app exit, requests polkit approval,
 validates a root-owned copy of the DEB, and uses APT to upgrade only OSCAR-UI and
 required dependencies. It reports results through zenity and can reopen the app
 as the original user. It is not a developer release/push script. See the
-[architecture](../docs/development/architecture/ui-architecture.md#ubuntu-update-handoff).
+[architecture](../docs/development/arc/architecture.md#ubuntu-update-handoff).
 
 `build/deb-dependencies.py` checks payload ELF dependencies and removes only
 the build host's indirect PCRE1 requirement from generated DEBs, allowing
@@ -139,3 +139,10 @@ The wrapper resolves the repository from its own location. The shared helper
 `python tools/development/clean.py` also works without Bash on Windows.
 Dependencies and user configuration are preserved. See
 [cleanup shortcuts](../docs/development/short-cuts.md#clean-generated-builds-and-installer-images).
+
+## Development checkout registration
+
+`tools/development/project_environment.py` backs `install.sh --register-env`;
+successful development setup invokes that action. It manages only the selected
+project's environment/startup blocks with backups and read-only inspection modes.
+See [checkout-root environment](../docs/development/build/project-environment.md).

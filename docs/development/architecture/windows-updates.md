@@ -6,7 +6,7 @@ prototype passed hosted run `39350060186`; that proves the synthetic lifecycle,
 not the new production installer or UAC handoff.
 
 [Development guide](../README.md) · [Packaging](../build/packaging.md) ·
-[Verification checklist](../testing/checklist.md) · [Deferred work](../todo/TODO.md#windows-updates)
+[Verification checklist](../arc/checklist.md) · [Deferred work](../todo/TODO.md#windows-updates)
 
 ## Compatibility and migration
 

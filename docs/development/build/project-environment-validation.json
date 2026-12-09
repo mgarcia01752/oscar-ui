@@ -1,0 +1,31 @@
+{
+  "task": "DEV-ENV-01",
+  "date": "2026-12-01",
+  "scope": "Developer environment registration and maintained command documentation; no application runtime/scientific changes.",
+  "tests": {
+    "environment": 10,
+    "license": 4,
+    "mocked_installer_groups": 8
+  },
+  "failed": 0,
+  "skipped": 0,
+  "executed": [
+    "Standalone helper and public installer action exercised with disposable HOME/XDG and real Bash startup.",
+    "Repeat registration, original bytes/modes, backups, shared lock, root conflicts, metacharacters, redirected/modified config and read-only modes pass.",
+    "Existing installer/bootstrap tests pass without package managers or network.",
+    "Bash syntax, applicable entrypoint ShellCheck, relevant docs/skill/link checks pass.",
+    "Actual authorized account registration: fresh interactive and login Bash processes load the namespaced root.",
+    "Repeated actual registration/check/dry-run preserve startup hashes/mtimes and create no additional backups.",
+    "Strict default-encoding warning mode, four header-regression tests and full source-header scan (165 files) pass. Original Apache notices accepted only on two reviewed imported paths."
+  ],
+  "host_limits": "Ubuntu 22.04 ordinary-user Bash evidence; actual logout/relogin is left to the user. Other shells, Windows persistence, fresh-OS provisioning, dependency installation and application builds were not executed or claimed.",
+  "preservation": "Original user startup bytes outside marked blocks are unchanged; private backups retained. Existing repository indexes and HEADs are unchanged.",
+  "not_required": "Application Rust/Qt/Java, scientific vectors, native Python wheels, packaging and hosted platform suites: no relevant runtime/algorithm/API/serialization changes.",
+  "source_sha256": {
+    "tools/development/project_environment.py": "031fc650d18b2705254fa607663196d1508a96ae8feed5526f39277eacfce8ae",
+    "scripts/tests/test_project_environment.py": "96172bdf74f8d9cf12bb9b311494b86c3af06c79d6cdc59c053026c7f0fd4fca",
+    "install.sh": "aff820cef2d320c9e912ec7ff59a6655c0d1ed04c915721398c2311b19407cc3",
+    "tools/development/check-license-headers.py": "d15da6b3084b862c2f6b17f786a3f96742d70a31c3f23e3336524fb3a051cd87",
+    "tools/development/test_license_headers.py": "5d760bac1d43b7dab420e7db05f59c56a9afa3c30c9a9253ef90d7371a27c379"
+  }
+}

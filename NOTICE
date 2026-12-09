@@ -12,3 +12,11 @@ Apache License 2.0, Copyright The Apache Software Foundation.
 Qt and Qt Jambi remain separate, dynamically loaded libraries under their
 respective licenses. See THIRD-PARTY-NOTICES.md and licenses/ in the bundle.
 This project is an independent interface, not an assertion of Comcast or Qt endorsement.
+
+Development checkout environment tooling
+-----------------------------------------
+The standalone project_environment.py and its fixture tests retain
+Copyright 2026 MERLIN contributors, SPDX Apache-2.0. They are development-only
+tooling, independently usable without another checkout. The existing Apache-2.0
+LICENSE applies; the source header checker validates their reviewed original
+holder and license on those exact paths rather than relabeling imported files.

@@ -8,8 +8,8 @@ description: Check OSCAR-UI release readiness and keep the configuration example
 Read root `AGENTS.md` and `docs/development/todo/TODO.md`. For package or workflow
 changes, use [software hygiene](../qa-sw-hygenie/SKILL.md) for the existing
 platform checks and read `docs/development/build/packaging.md` for the release flow.
-Use `docs/development/testing/checklist.md` for repeatable verification and keep current
-behavior in `architecture/ui-architecture.md` and deferred requirements in `todo/TODO.md` under that
+Use `docs/development/arc/checklist.md` for repeatable verification and keep current
+behavior in `arc/architecture.md` and deferred requirements in `todo/TODO.md` under that
 directory. Keep deferred patches beside the TODO document. Do not recreate local architecture/checklist copies under a root
 `development/` directory. Do not run the push-release helper or publish as a
 validation step.

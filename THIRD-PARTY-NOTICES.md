@@ -4,7 +4,7 @@ The application's Apache-2.0 license does not replace third-party licenses.
 
 | Component | Selected license / source |
 | --- | --- |
-| Comcast/Oscar 3.7.8, commit d7fe83035ffa8b5017893c60d09981cdebc010c9 | Apache-2.0; https://github.com/Comcast/Oscar/releases/tag/v3.7.8 |
+| Comcast/Oscar 3.8.5, commit 6bddc8bb63ce1d1eb9bd3c7c576493321574ef08 | Apache-2.0; https://github.com/Comcast/Oscar/releases/tag/v3.8.5 |
 | Qt Jambi 6.12.0 | LGPL-2.1 option; https://github.com/OmixVisualization/qtjambi/tree/v6.12.0 |
 | Qt 6.12.0 Core, GUI, Widgets, DBus and their platform plugins | LGPL-3.0 option; https://download.qt.io/archive/qt/6.12/6.12.0/submodules/qtbase-everywhere-src-6.12.0.tar.xz |
 | ICU 73.2 (Linux Qt dependency) | ICU/Unicode license; https://github.com/unicode-org/icu/releases/tag/release-73-2 |

@@ -1,6 +1,6 @@
 # OSCAR-UI architecture
 
-[Development guide](../README.md) · [Verification checklist](../testing/checklist.md) · [Deferred work](../todo/TODO.md)
+[Development guide](../README.md) · [Verification checklist](checklist.md) · [Deferred work](../todo/TODO.md)
 
 This document describes the current implementation. Optional configuration
 checks are incomplete; successful encoding is not deployment validation.
@@ -559,7 +559,7 @@ reads the original file without compiling text, changing the file, or replacing
 the editor contents. The secret is not persisted and is cleared after checking
 or closing the dialog; worker-owned key bytes are cleared after verification.
 
-OSCAR 3.7.8 verifies the original bytes using compatible D3.1/D4.0 framing.
+OSCAR 3.8.5 verifies the original bytes using compatible D3.1/D4.0 framing.
 Common encodings cannot uniquely identify the DOCSIS edition. The supplied key
 is checked against all present supported keyed MICs, including extended MICs.
 The dialog displays **Correct Shared Secret** or **Incorrect Shared Secret**.
@@ -658,7 +658,7 @@ before closing and handing off. The helper validates actual installed dependency
 hashes and Windows Installer registration again before elevation/install.
 The original user process restarts OSCAR-UI after success; reboot-required
 results are reported separately. Unsupported states keep the full-MSI guide.
-See [Windows updates](windows-updates.md) for migration, trust, retention and
+See [Windows updates](../architecture/windows-updates.md) for migration, trust, retention and
 pending native acceptance checks. Ubuntu updating remains independent.
 
 ### Embedded OSCAR service catalogs
@@ -1110,3 +1110,46 @@ Release requires the corresponding updated OSCAR JAR, not only a UI rebuild.
 Automatic detection compares the lossless DOCSIS candidates and prefers fewer
 opaque fields; ties retain DOCSIS compatibility order. This prevents a known
 DOCSIS 4.0 field from being mistaken for an unknown DOCSIS 3.1 field.
+
+## Development checkout environment
+
+The developer installer and local environment helper register OSCAR_UI_PROJECT_ROOT
+in managed user Bash blocks. Java/Qt and installed resource discovery are unchanged.
+[Architecture, REQ-DEV-ENV-01 and acceptance](../architecture/project-environment.md) own this
+development-only contract.
+
+## PDE-A1: Portable engineering and ARC adoption
+
+Requirements: [PDE-R1–R3](requirements.md). Delivery:
+[PDE adoption tasks](checklist.md#pde-adoption-delivery).
+
+The pde-update branch adopts PDE revision feaa151 into OSCAR-UI only. Existing
+application behavior, OSCAR codec ownership, Java/Qt versions, platform support,
+release helpers and project-environment work remain local authorities.
+Canonical ARC: this architecture, docs/development/arc/requirements.md, and
+existing docs/development/arc/checklist.md. Historical feature requirements
+remain valid and migration is explicitly staged. New feature plans link into
+these documents instead of creating competing status authorities.
+
+Keep canonical local skills under skills/, expose relative links in .agents/skills
+and .claude/skills, and preserve local coding-style/QA/build skills. Adapt applicable
+PDE practices to local paths and commands; record source and installed digests plus
+scope/exceptions. Skills are available guidance, not proof of completed adoption.
+Local tooling under tools/development owns bounded read-only adoption validation;
+existing pre-push tooling remains the execution owner. Shared validation and release
+mechanisms must not be replaced with PDE's installer or Git wrappers.
+
+Implementation sequence: establish ARC before any code changes; add regression
+fixtures; integrate selected guidance and its complete local resources; add provenance,
+link and ARC checks; wire checks into existing validation; record execution evidence.
+Public-reference generation and whole-codebase style migration require their own
+assessed scope. No new generator is required by this adoption, so the known PDE
+landing-page validator defect is recorded as a future integration constraint.
+
+The local validator checks authority discovery and adapted resource identities.
+Full automated ARC graph/history and execution-receipt enforcement remain deferred;
+stable IDs and completion evidence receive review in the existing checklist.
+
+ARC layout follows PDE-R4: the three registered authorities live together in
+`docs/development/arc/`. Other architecture designs and testing guides remain
+subordinate references in their existing directories.

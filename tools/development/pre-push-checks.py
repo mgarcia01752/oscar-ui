@@ -116,6 +116,8 @@ def _checks():
     print('[pre-push] UTF-8, Python syntax, documentation links, examples, and OSCAR pins', flush=True)
     _documentation(files)
     _pins()
+    _run('PDE adoption provenance and ARC discovery',
+         [sys.executable, ROOT / 'tools/development/check_pde_adoption.py'])
     for suite in ('tools/git', 'tools/development', 'scripts/tests'):
         options = ['-X', 'warn_default_encoding', '-W', 'error::EncodingWarning'] if suite in ('tools/development', 'scripts/tests') else []
         _run(f'Python tests: {suite}', [sys.executable, *options, '-m', 'unittest', 'discover', '-s', suite, '-p', 'test_*.py'])

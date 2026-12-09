@@ -4,6 +4,25 @@
 set -euo pipefail
 
 ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+
+# Explicit environment-only action: no package setup, downloads or builds.
+if [[ "${1:-}" == --register-env ]]; then
+  shift
+  environment_help=false
+  for environment_option in "$@"; do
+    case "$environment_option" in
+      --check|--dry-run|--replace) ;;
+      --help|-h) environment_help=true ;;
+      *) printf 'Unknown environment option: %s\n' "$environment_option" >&2; exit 2 ;;
+    esac
+  done
+  if [[ "$environment_help" == true ]]; then
+    printf '%s\n' 'Usage: ./install.sh --register-env [--check | --dry-run] [--replace]'
+    exit 0
+  fi
+  exec python3 -B "${ROOT}/tools/development/project_environment.py" \
+    --project-id oscar-ui --variable OSCAR_UI_PROJECT_ROOT --root "${ROOT}" "$@"
+fi
 DEVELOPMENT=0
 CHECK_ONLY=0
 
@@ -11,6 +30,7 @@ CHECK_ONLY=0
 usage() {
   printf '%s\n' \
     'Usage: ./install.sh --development [--check]' \
+    '       ./install.sh --register-env [--check | --dry-run] [--replace]' \
     '' \
     '  -d, --development  Prepare the Linux x86_64 UI development environment' \
     '      --check        Check system prerequisites without downloads or builds' \
@@ -18,7 +38,8 @@ usage() {
     '' \
     'Requires Debian/Ubuntu system packages and a Java 21 JDK.' \
     'Missing system packages are reported for manual installation.' \
-    'Qt and Oscar are installed locally under .tools/ and .m2/.'
+    'Qt and Oscar are installed locally under .tools/ and .m2/.' \
+    'Successful setup registers the checkout-root export in managed Bash startup blocks.'
 }
 
 while [[ $# -gt 0 ]]; do
@@ -114,4 +135,5 @@ if [[ "$("$QT_DIRECTORY/bin/qmake" -query QT_VERSION)" != "$QT_VERSION" ]]; then
 fi
 bash "$ROOT/scripts/unix/desktop.sh" build
 python3 "$ROOT/tools/git/install-hooks.py"
+bash "$ROOT/install.sh" --register-env
 printf '%s\n' 'Development setup and build passed.' 'Launch the UI with: ./scripts/unix/desktop.sh run'

@@ -1,0 +1,100 @@
+{
+  "source_repository": "PersonalDevelopmentEnviroment",
+  "source_revision": "feaa151cbd4207bf7b1a535b66eefad23949a1b5",
+  "adoption": "selective adaptations; not wholesale PDE installation",
+  "skills": [
+    "development-workflow",
+    "reuse-first-changes",
+    "api-contracts",
+    "build-validation",
+    "knowledge-maintenance",
+    "external-change-review",
+    "software-facts",
+    "generic-guidance",
+    "third-party-reuse",
+    "knowledge-freshness"
+  ],
+  "resources": {
+    "skills/development-workflow/SKILL.md": {
+      "sha256": "7b99d5b7325ee0e53f1ee66b9713ba9b3c9cf187ae273aef541f46513fd3928c",
+      "source_files": {
+        "skills/development-workflow/SKILL.md": "5d4a8a4b861f81bcb5c7850514e7c5a0919013ab104f133cafcea04a63a7a15b"
+      },
+      "disposition": "adapted"
+    },
+    "skills/reuse-first-changes/SKILL.md": {
+      "sha256": "5992619136ca11762add021f760230bfc979e1e23103bcda950cd053e8942e55",
+      "source_files": {
+        "skills/reuse-first-changes/SKILL.md": "b2955c98e08f29c3b8d8df0d1fc12a774d8437fbd1993362d7c61fd169d5fd47"
+      },
+      "disposition": "adapted"
+    },
+    "skills/api-contracts/SKILL.md": {
+      "sha256": "171282a7abb9cbb08dfb16051442faabef1b4dcc8388d09a01556503d2e3ec5a",
+      "source_files": {
+        "skills/api-contracts/SKILL.md": "dfafa23020dc40d6e6444716412e4e082c7ce089293fc33e30ad2efca2f39a4a"
+      },
+      "disposition": "adapted"
+    },
+    "skills/build-validation/SKILL.md": {
+      "sha256": "fba07ee9ae3c326d508c03746406271e3eca217c1868a5ecdf49bd6de1d39c49",
+      "source_files": {
+        "skills/build-validation/SKILL.md": "4a69c1bed8564fdfe328eb79442cd076d32345ae07c1fad1640ad7f049bc0f3b"
+      },
+      "disposition": "adapted"
+    },
+    "skills/knowledge-maintenance/SKILL.md": {
+      "sha256": "a1972eeda60af6970c6db4f5b3b62cd6ada223a6c410d9f68978e8f2e2e38629",
+      "source_files": {
+        "skills/knowledge-maintenance/SKILL.md": "7726aac8a0fa19f45696c39bdd753d8c4b5b8d1f5afffd507791c9fa5d5ee4df"
+      },
+      "disposition": "adapted"
+    },
+    "skills/external-change-review/SKILL.md": {
+      "sha256": "c5eeb25386f612978a9b0bf9e09da409a421f1d13424916031d2eea593d2667a",
+      "source_files": {
+        "skills/external-change-review/SKILL.md": "c566d9a731520cbd2cb520cb8002055d1c4226ab483fc3621367c0415e1614a2"
+      },
+      "disposition": "adapted"
+    },
+    "skills/software-facts/SKILL.md": {
+      "sha256": "35ebef7181a87c67f52065a1ef513b8e3203293af0e110053e448e9beb9c2a6b",
+      "source_files": {
+        "skills/software-facts/SKILL.md": "8684665656f782c70d33c53fbd62d165f77942974e8abe037c8dd7ca97dc1907"
+      },
+      "disposition": "adapted"
+    },
+    "skills/generic-guidance/SKILL.md": {
+      "sha256": "3e7dde8f5bc55eb5c2cae0ab7ad5542a1ad6cc65be0eddd9994c823111283677",
+      "source_files": {
+        "skills/generic-guidance/SKILL.md": "3284d4d2b32ced7e0353daa8f1bd445ef2cddc7ec640a42480583fd473f8d5b5"
+      },
+      "disposition": "adapted"
+    },
+    "skills/third-party-reuse/SKILL.md": {
+      "sha256": "9ea6f759d2c5f409075f5f2b56b4cc860f8f99eb2198838d92709d901e7767c6",
+      "source_files": {
+        "skills/third-party-reuse/SKILL.md": "360134f7e4917dd5481fcce4f666be287aa12c51b0e1e6a4dab0016b15a75c4f"
+      },
+      "disposition": "adapted"
+    },
+    "skills/knowledge-freshness/SKILL.md": {
+      "sha256": "ff4c84c6fae8d55a7812a36d365bb8a21bf9c55d466c0ab54f09fedae32582c7",
+      "source_files": {
+        "skills/knowledge-freshness/SKILL.md": "c0d022707e7c5d2e41bfb7dc7a4fe9ad26e3c816dfb83808e8ada5a74a6eb6f0"
+      },
+      "disposition": "adapted"
+    },
+    "skills/coding-style/references/pde-engineering.md": {
+      "sha256": "145bece46ac010f2f00d5ecb1d5563cac8e389b6501e6ac5c682628eb2042a21",
+      "source_files": {
+        "skills/coding-style/references/common-engineering.md": "64852b6b707cd2855330a4bca53fb95fe6da642d30364507997548dfb6a45777",
+        "skills/coding-style/references/contracts-and-domain-types.md": "000b9809cf3241dcb7c76ce5b3628cd9387e2b7c05baf3c5aa354ab6b255920f",
+        "skills/coding-style/references/hierarchy.md": "5f9b70b9386707576a0edd9af5b1b4e5fd0458ae0a13d66363f9733c47f12070",
+        "skills/coding-style/references/api-documentation.md": "5619c8e177ebb550d59890d098284b5f38cef042ba21ac6e43e72134f0326bfc",
+        "skills/numerical-testing/references/conversion-fidelity.md": "1455a53661f90b09831f4d6f0a78d0a5532c628c298d0776dde5a15c7186a24b"
+      },
+      "disposition": "adapted"
+    }
+  }
+}

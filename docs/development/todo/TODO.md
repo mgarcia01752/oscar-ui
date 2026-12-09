@@ -91,7 +91,7 @@
   Use the supplied two-row filename-tab and directory-breadcrumb layout.
 
 
-[Development guide](../README.md) · [Architecture](../architecture/ui-architecture.md) · [Verification checklist](../testing/checklist.md)
+[Development guide](../README.md) · [Architecture](../arc/architecture.md) · [Verification checklist](../arc/checklist.md)
 
 ## Upstream status review
 
@@ -266,7 +266,7 @@ OSCAR 3.2.4 and 3.2.5 and are not release-ready. Upstream ordering has not been
 modified. When resuming, review the patch and check it before applying:
 
 ```bash
-cd ~/Projects/oscar-ui &&
+cd "${OSCAR_UI_PROJECT_ROOT:?Load the project environment first}" &&
 git apply --check docs/development/todo/deferred-tlv-reordering.patch
 ```
 

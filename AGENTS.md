@@ -32,8 +32,8 @@ because it appears in the list.
   validate a change.
 - Keep architecture, development instructions, and deferred requirements in
   `docs/development/`; do not recreate a parallel root `development/` tree.
-  `architecture/ui-architecture.md` owns current behavior,
-  `testing/checklist.md` owns repeatable
+  `arc/architecture.md` owns current behavior,
+  `arc/checklist.md` owns repeatable
   verification, and `todo/TODO.md` owns deferred work. Keep deferred patches alongside it under
   `docs/development/todo/`. Avoid duplicate checklists
   and stale prototype plans. Keep packaging, installer and dependency guides in
@@ -54,7 +54,7 @@ Use descriptive domain names and typed identifiers for map keys. Replace magic
 protocol numbers with named definitions, checking upstream Oscar and the pinned
 API before adding constants, codec lists, or other potentially redundant code.
 Keep substantial panes and dialogs in focused classes, following
-[UI component ownership](docs/development/architecture/ui-architecture.md).
+[UI component ownership](docs/development/arc/architecture.md).
 
 Use [qa-sw-hygenie](skills/qa-sw-hygenie/SKILL.md) for software hygiene reviews
 and validation of code, TLV handling, build tooling, or release changes.
@@ -140,3 +140,24 @@ line at most 60 characters. Never claim unperformed validation.
 Use `Maintenance` for refactoring, package reorganization, and housekeeping
 that preserve user-facing behavior. Use `Feature` for new behavior, `BugFix`
 for corrections, and `Documentation` for documentation-only changes.
+
+## Development checkout root
+
+Use `OSCAR_UI_PROJECT_ROOT` in user-facing cd commands, for example
+`cd "${OSCAR_UI_PROJECT_ROOT:?Load the project environment first}" &&`.
+`install.sh --register-env` registers the current physical checkout without
+dependency setup. Successful development setup does the same. Preserve unrelated
+Bash startup content and distinguish registration from loading the current shell.
+See [docs/development/build/project-environment.md](docs/development/build/project-environment.md); helper scripts still derive their own roots.
+
+## PDE adoption and ARC
+
+Apply [development-workflow](skills/development-workflow/SKILL.md) before code changes.
+Discover original authorities through .foundation.json arc.documents. Architecture,
+requirements and delivery checklist must be updated first for the affected task.
+Keep existing feature records and acceptance history; adoption is explicitly staged.
+Use the [local adoption guide](docs/development/pde-adoption.md) for scope, overrides,
+provenance and validation. PDE's installer, release helpers, platform policy and ARC
+execution engine are not installed by this selective guidance adoption. Existing
+coding-style, qa-sw-hygenie and pre-push checks remain implementation/QA owners.
+Never claim completed native or strict ARC acceptance from a structural check.

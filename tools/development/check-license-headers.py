@@ -13,6 +13,11 @@ HOLDER = 'OSCAR-UI contributors'
 LICENSE = 'Apache-2.0'
 SPECIAL_FILES = {'install.sh', 'tools/git/hooks/pre-push',
                  'packaging/linux/postinst', 'packaging/linux/prerm'}
+# Reviewed Apache-2.0 tooling retains its original holder; no blanket exception.
+IMPORTED_HOLDERS = {
+    'tools/development/project_environment.py': 'MERLIN contributors',
+    'scripts/tests/test_project_environment.py': 'MERLIN contributors',
+}
 
 
 def main():
@@ -28,8 +33,9 @@ def main():
     paths = _source_files(ROOT)
     for path in paths:
         original = path.read_bytes()
-        updated, error = _header(original, path.suffix, date.today().year)
         relative = path.relative_to(ROOT)
+        holder = IMPORTED_HOLDERS.get(relative.as_posix(), HOLDER)
+        updated, error = _header(original, path.suffix, date.today().year, holder)
         if error:
             print(f'[license] REVIEW {relative}: {error}')
             failures += 1
@@ -60,11 +66,11 @@ def _source_files(root):
     return paths
 
 
-def _header(content, suffix, year):
+def _header(content, suffix, year, holder=HOLDER):
     text = content.decode('utf-8-sig')
     # Only recognize declarations in leading comments, never fixture strings.
     leading = re.match(r'\A(?:\s|/\*[\s\S]*?\*/|//[^\n]*(?:\n|$)|\#[^\n]*(?:\n|$))*', text).group()
-    copyright_line = re.search(r'Copyright\s+(\d{4}(?:-\d{4})?)\s+' + re.escape(HOLDER) + r'\.?\s*(?:\*/)?\s*$', leading, re.M)
+    copyright_line = re.search(r'Copyright\s+(\d{4}(?:-\d{4})?)\s+' + re.escape(holder) + r'\.?\s*(?:\*/)?\s*$', leading, re.M)
     spdx = re.findall(r'SPDX-License-Identifier:\s*([^\s*]+)', leading)
     copyright_count = len(re.findall(r'Copyright', leading, re.I))
     if copyright_line and spdx == [LICENSE] and copyright_count == 1:
@@ -72,7 +78,7 @@ def _header(content, suffix, year):
     if re.search(r'copyright|SPDX-License-Identifier|licensed under|license terms', leading, re.I):
         return content, 'Existing notice is incomplete or different; review without overwriting it'
     newline = '\r\n' if '\r\n' in text else '\n'
-    notice = [f'Copyright {year} {HOLDER}', f'SPDX-License-Identifier: {LICENSE}']
+    notice = [f'Copyright {year} {holder}', f'SPDX-License-Identifier: {LICENSE}']
     if suffix == '.java':
         header = newline.join(['/*', *(' * ' + line for line in notice), ' */', ''])
     else:

@@ -1,6 +1,6 @@
 # Local pre-push checks
 
-[Development guide](../README.md) · [Release packaging](../build/packaging.md) · [Checklist](checklist.md)
+[Development guide](../README.md) · [Release packaging](../build/packaging.md) · [Checklist](../arc/checklist.md)
 
 Every push from a configured checkout runs the same local validation gate,
 including normal branches, tags, and release-helper pushes. A failure stops

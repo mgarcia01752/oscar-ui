@@ -13,6 +13,17 @@ SPEC.loader.exec_module(HEADERS)
 
 
 class LicenseHeadersTest(unittest.TestCase):
+    def test_reviewed_import_keeps_its_original_holder_and_license(self):
+        """A named import can retain attribution without accepting arbitrary notices.
+
+        The normal project holder and exact Apache license remain enforced.
+        """
+        original = b'# Copyright 2026 MERLIN contributors\n# SPDX-License-Identifier: Apache-2.0\n'
+        self.assertEqual((original, None), HEADERS._header(original, '.py', 2026, 'MERLIN contributors'))
+        self.assertIsNotNone(HEADERS._header(original, '.py', 2026)[1])
+        other_license = original.replace(b'Apache-2.0', b'MIT')
+        self.assertIsNotNone(HEADERS._header(other_license, '.py', 2026, 'MERLIN contributors')[1])
+
     def test_preserves_shebang_encoding_bom_and_newlines(self):
         """Keep interpreter metadata and byte conventions while adding a header.
 

@@ -1,0 +1,25 @@
+{
+  "arc": {
+    "version": 1,
+    "documents": {
+      "architecture": "docs/development/arc/architecture.md",
+      "requirements": "docs/development/arc/requirements.md",
+      "checklist": "docs/development/arc/checklist.md"
+    },
+    "mode": "staged",
+    "legacy": [
+      {
+        "path": "docs/development/arc/architecture.md",
+        "reason": "Historical feature requirements retain their original owners; full structured migration is pending."
+      }
+    ]
+  },
+  "pde_adoption": {
+    "provenance": "skills/pde-reference/provenance.json",
+    "validation": [
+      "python3",
+      "tools/development/check_pde_adoption.py"
+    ],
+    "engine": "Existing OSCAR-UI checklist and pre-push validation; PDE ARC execution engine not installed"
+  }
+}

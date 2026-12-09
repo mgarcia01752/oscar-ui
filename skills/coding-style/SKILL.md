@@ -219,3 +219,15 @@ than relying on text searches alone. Check that banners match null handling,
 exceptions, and side effects, and that expanding branches preserves `else`
 binding and execution order. Follow the validation commands in `AGENTS.md`
 and the QA skill according to the affected code.
+
+## Development command paths
+
+Use `OSCAR_UI_PROJECT_ROOT` in maintained user-facing cd commands, quoted and guarded
+against an unset variable. Link the local development environment guide; initial
+bootstrap runs from the cloned checkout. Script/root and installed resource
+discovery remain independent of interactive shell variables.
+
+## PDE engineering adoption
+
+Apply the [local engineering decisions](references/pde-engineering.md) to changed
+code. They extend this owner; existing OSCAR-UI conventions remain authoritative.

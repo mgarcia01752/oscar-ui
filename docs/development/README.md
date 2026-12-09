@@ -19,9 +19,9 @@ Plugin versions are owned by `pom.xml`, including bootstrap's Install plugin.
 | Area | Documents |
 | --- | --- |
 | Daily commands | [CLI shortcuts](short-cuts.md) |
-| Architecture | [UI design and component ownership](architecture/ui-architecture.md) · [Windows update plan](architecture/windows-updates.md) |
+| Architecture | [UI design and component ownership](arc/architecture.md) · [Windows update plan](architecture/windows-updates.md) |
 | Build and release | [Packaging](build/packaging.md) · [Local installers](build/build-images.md) · [OSCAR dependency updates](build/oscar-dependency-updates.md) |
-| Testing | [Verification checklist](testing/checklist.md) · [Pre-push checks](testing/pre-push-checks.md) |
+| Testing | [Verification checklist](arc/checklist.md) · [Pre-push checks](testing/pre-push-checks.md) |
 | Deferred work | [TODO and deferred patches](todo/TODO.md) |
 
 Related references: [Scripts](../../scripts/README.md),
@@ -38,8 +38,9 @@ On Debian/Ubuntu Linux x86_64:
 
 If system packages are missing, the installer prints an `apt-get` command.
 Run that command yourself, then rerun setup. Java 21 must be selected through
-`JAVA_HOME` or `PATH`; setup does not change your shell configuration or use
-elevated privileges. Other Linux distributions are not currently supported by
+`JAVA_HOME` or `PATH`; setup does not use elevated privileges. Successful setup
+[registers the checkout root](build/project-environment.md) in managed user Bash
+blocks, preserving unrelated content and backing up changed files. Other Linux distributions are not currently supported by
 this installer.
 
 Development setup downloads the verified Oscar release, installs the Qt version pinned in `pom.xml`
@@ -145,7 +146,7 @@ It downloads the JAR, updates Linux/Windows pins and current-version references,
 installs locally, and runs Maven verification with progress output.
 
 Until Oscar is published to Maven Central, use the prebuilt thin JAR from
-[Oscar v3.7.8](https://github.com/Comcast/Oscar/releases/tag/v3.7.8).
+[Oscar v3.8.5](https://github.com/Comcast/Oscar/releases/tag/v3.8.5).
 Bootstrap verifies its pinned SHA-256 and installs the JAR with its embedded
 Maven POM into this project's `.m2` cache. Dependencies still come from Maven
 Central; no Oscar source checkout or source build is required.
@@ -226,23 +227,23 @@ QT_PLUGIN_PATH="$PWD/target/app/qt/plugins" \
 ```
 
 Native dialog tests are skipped in ordinary Maven runs without this opt-in.
-See the [verification checklist](testing/checklist.md) for coverage, release checks,
+See the [verification checklist](arc/checklist.md) for coverage, release checks,
 and outstanding desktop verification. The checklist is not evidence that a
 particular platform or release passed; record actual commands and results.
 
 ## Architecture and feature documentation
 
-- [UI architecture](architecture/ui-architecture.md): component ownership, document lifecycle,
+- [UI architecture](arc/architecture.md): component ownership, document lifecycle,
   editing, saved-byte inspection, masking, and settings.
-- [Verification checklist](testing/checklist.md): repeatable checks and test-suite mapping.
+- [Verification checklist](arc/checklist.md): repeatable checks and test-suite mapping.
 - [Development TODO](todo/TODO.md): deferred requirements and known blockers.
 - [UI user guide](../ui/README.md): task-based instructions for each feature.
 - [Configuration examples](../../cm-config/README.md): sample files and limitations.
 
 ## Check Shared Secret
 
-Tools → Check Shared Secret checks a selected binary through OSCAR 3.7.8.
-See the [architecture](architecture/ui-architecture.md#check-shared-secret) for compatible
+Tools → Check Shared Secret checks a selected binary through OSCAR 3.8.5.
+See the [architecture](arc/architecture.md#check-shared-secret) for compatible
 profile selection, result semantics, and secret lifetime.
 
 ## Source license headers
@@ -313,6 +314,12 @@ for selection options and the Windows command.
 
 `src/main/java/io/oscarui/ui/` keeps `MainWindow` as the coordinator and groups
 components into `workspace`, `editing`, `inspection`, `settings`, `maintenance`,
-and `formatting`. Follow the [package ownership map](architecture/ui-architecture.md#ui-component-ownership)
+and `formatting`. Follow the [package ownership map](arc/architecture.md#ui-component-ownership)
 when adding components. Focused UI tests mirror these packages; integration and
 screenshot tests remain in the root UI test package.
+
+## PDE engineering adoption
+
+See [scope, canonical ARC and validation](pde-adoption.md) before updating adopted
+skills or applying new engineering policies. Existing project toolchains and
+release commands remain authoritative.

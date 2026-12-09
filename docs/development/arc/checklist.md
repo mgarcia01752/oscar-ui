@@ -3,7 +3,7 @@
 - [ ] On Windows, verify the MSI welcome/completion panel and top banner show
   OSCAR-UI artwork with readable text, including at increased display scaling.
 
-[Development guide](../README.md) · [Architecture](../architecture/ui-architecture.md) · [Deferred work](../todo/TODO.md)
+[Development guide](../README.md) · [Architecture](architecture.md) · [Deferred work](../todo/TODO.md)
 
 This is a reusable checklist, not a permanent record of passed releases.
 Record the tested commit/tag, platform, commands, results, and skipped checks
@@ -60,7 +60,7 @@ Use the commands in the [development guide](../README.md#verification); use the
   source checksums match. Test with the actual selected JDK, verify source and
   legal files against a generated runtime, and check new-MSI baseline handling.
 
-- [ ] Enable the [local pre-push gate](pre-push-checks.md) for this checkout and
+- [ ] Enable the [local pre-push gate](../testing/pre-push-checks.md) for this checkout and
   resolve any local failure before uploading a branch or tag.
 
 - [ ] Verify the selected OSCAR version/commit/checksum and both bootstrap pins;
@@ -471,3 +471,54 @@ See [Windows update architecture](../architecture/windows-updates.md).
   fields, including 202.2.7. Verify generic UnknownTLV rows, original numeric
   paths, empty/repeated payload preservation and editing without type changes.
   Confirm malformed framing fails and source files remain unchanged.
+
+## DEV-ENV-01 checkout environment
+
+- [x] Validate namespaced checkout registration and actual-user startup loading.
+  Requirement/architecture/files: [REQ-DEV-ENV-01](../architecture/project-environment.md#req-dev-env-01).
+  Dependencies: existing developer installer; no runtime changes.
+  Acceptance: helper/installer fixtures, read-only modes, syntax/docs, backed-up
+  actual-account registration and fresh login/interactive Bash verification.
+
+  Evidence: [14 Python cases, eight mocked-installer groups and actual host loading](../build/project-environment-validation.json) pass; strict encoding, source headers, syntax and docs checks pass.
+
+## PDE adoption delivery
+
+Authority: [PDE-A1](architecture.md#pde-a1-portable-engineering-and-arc-adoption).
+Requirements: [PDE-R1–R3](requirements.md). Owner: OSCAR-UI integration lead.
+The reusable checks above retain their existing meaning; these tasks track this adoption.
+
+| ID | Requirement | Dependency | State | Acceptance and evidence |
+| --- | --- | --- | --- | --- |
+| PDE-T1 | PDE-R1, PDE-R2 | None | Complete | User authorized OSCAR-UI only; pde-update created; original ARC updated before implementation; existing changes preserved. Documentation preparation only, not code validation. |
+| PDE-T2 | PDE-R1 | PDE-T1 | Complete | Add scoped local skills, provenance, overrides and both discovery links; validate resource closure. Ten new skills and the coding reference match provenance; 33 canonical/Codex/Claude skill validations pass. |
+| PDE-T3 | PDE-R2 | PDE-T1 | Complete | Add failing synthetic regressions and local read-only adoption/ARC validation; integrate existing pre-push checks. Eight fixture tests pass after seven red-baseline failures; provenance and authority discovery pass. Full ARC engine is deferred. |
+| PDE-T4 | PDE-R3 | PDE-T2, PDE-T3 | Complete | Reconcile docs and validation evidence; run relevant suites and full local pre-push checks; report native/CI limits. 2026-12-08: full local pre-push passed; 174 Python tests; 175 Java tests passed, six screenshot tests skipped. Installer lifecycle and other OS checks remain CI-only. |
+
+Legacy ARC mapping remains staged. Source/API cleanup beyond adopted tooling,
+new documentation generators, and platform upgrades are assessed/deferred, not
+implicitly implemented or accepted by these tasks.
+
+## PDE-T5: Co-locate canonical ARC
+
+Requirement: [PDE-R4](requirements.md#pde-r4-co-located-arc-authorities).
+State: Complete (2026-12-08). Preserved document contents and IDs and updated
+consumers and links. The split-directory fixture failed before enforcement and
+passes afterward. All 53 development Python tests, documentation/pin checks,
+source headers, whitespace and 30 adopted skill/discovery validations passed.
+This move changes no application code; the earlier full build evidence remains
+recorded above, rather than claiming another native build.
+
+## PDE integration closeout
+
+Scoped adoption PDE-T1 through PDE-T5 is complete. Full ARC graph/history
+execution and repository-wide coding migration remain deferred as recorded in
+PDE-A1; this closeout does not claim full PDE parity.
+
+Final combined-tree validation on 2026-12-08 with OSCAR 3.8.5:
+`python3 tools/development/pre-push-checks.py` passed. All 175 Python tests passed;
+the Qt-enabled Java suite passed 175 tests with six opt-in screenshot tests
+skipped. Desktop build and native Qt smoke passed. All 14 canonical skills passed
+validation through 42 canonical/Codex/Claude paths. Other OS installer lifecycle
+checks remain CI-only. The reviewed commit includes checkout-environment tooling,
+ARC relocation, adapted skills and the verified OSCAR dependency update.
