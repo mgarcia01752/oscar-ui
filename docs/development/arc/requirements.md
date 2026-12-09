@@ -50,3 +50,9 @@ Keep architecture.md, requirements.md and checklist.md together in
 `docs/development/arc/`. Preserve existing content and IDs when moving authorities;
 update incoming/outgoing links and tooling consumers. Reject split authority
 directories during local validation. This is an OSCAR-UI-specific convention.
+
+## ENV-R2: Physical temporary roots in environment fixtures
+
+Environment tests must run on macOS where the temporary root can contain a
+system symlink. Resolve the fixture base before constructing HOME, XDG and
+expected paths; retain production rejection of redirected configuration paths.

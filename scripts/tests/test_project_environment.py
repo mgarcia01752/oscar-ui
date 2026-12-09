@@ -24,7 +24,7 @@ class ProjectEnvironmentTests(unittest.TestCase):
         """Isolate all exports, startup files, backups and side-effect probes."""
         self.area = tempfile.TemporaryDirectory()
         self.addCleanup(self.area.cleanup)
-        self.base = Path(self.area.name)
+        self.base = Path(self.area.name).resolve()
         self.home = self.base / 'home'
         self.home.mkdir()
         self.project = self.base / 'checkout with spaces'
@@ -35,6 +35,19 @@ class ProjectEnvironmentTests(unittest.TestCase):
         self.env.pop('ENV', None)
         self.env.pop('WIDGET_PROJECT_ROOT', None)
         self.destination = self.home / '.config/project-env/widget.sh'
+
+    def test_temporary_root_alias_uses_physical_fixture_paths(self):
+        """Exercise macOS-style TMPDIR aliases without weakening path guards."""
+        physical = self.base / 'physical-temp'
+        physical.mkdir()
+        alias = self.base / 'temp-alias'
+        alias.symlink_to(physical, target_is_directory=True)
+        result = subprocess.run(
+            [sys.executable, '-B', str(Path(__file__).resolve()),
+             'ProjectEnvironmentTests.test_registration_is_idempotent_and_preserves_original_bytes'],
+            env=dict(self.env, TMPDIR=str(alias)), capture_output=True,
+            text=True, encoding='utf-8')
+        self.assertEqual(result.returncode, 0, result.stderr)
 
     def invoke(self, *arguments, project=None):
         """Run the standalone CLI from outside its configured checkout."""

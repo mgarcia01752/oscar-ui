@@ -522,3 +522,14 @@ skipped. Desktop build and native Qt smoke passed. All 14 canonical skills passe
 validation through 42 canonical/Codex/Claude paths. Other OS installer lifecycle
 checks remain CI-only. The reviewed commit includes checkout-environment tooling,
 ARC relocation, adapted skills and the verified OSCAR dependency update.
+
+## ENV-T2: macOS temporary-root compatibility
+
+Requirement: [ENV-R2](requirements.md#env-r2-physical-temporary-roots-in-environment-fixtures).
+State: In progress. Release v0.9.6 macOS ARM/Intel failed environment fixtures
+with `Redirected configuration path: /var`. Reproduce through a symlinked
+TMPDIR, resolve the fixture base, rerun and validate on hosted macOS.
+
+ENV-T2 local evidence: symlinked TMPDIR reproduced nine failures; the new
+regression also failed before the fix. Resolving the fixture base passes all
+11 environment tests with strict encoding. Hosted macOS validation is pending.

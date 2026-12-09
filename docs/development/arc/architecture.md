@@ -1153,3 +1153,7 @@ stable IDs and completion evidence receive review in the existing checklist.
 ARC layout follows PDE-R4: the three registered authorities live together in
 `docs/development/arc/`. Other architecture designs and testing guides remain
 subordinate references in their existing directories.
+
+Environment fixture portability (ENV-R2): resolve the TemporaryDirectory base
+inside test setup before constructing paths. Production path guards remain
+unchanged. A symlinked TMPDIR reproduction covers the macOS system alias.
