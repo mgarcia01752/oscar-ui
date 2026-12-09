@@ -533,3 +533,11 @@ TMPDIR, resolve the fixture base, rerun and validate on hosted macOS.
 ENV-T2 local evidence: symlinked TMPDIR reproduced nine failures; the new
 regression also failed before the fix. Resolving the fixture base passes all
 11 environment tests with strict encoding. Hosted macOS validation is pending.
+
+## PDE-T6: Windows discovery fixture compatibility
+
+Requirement: [PDE-R5](requirements.md#pde-r5-native-discovery-link-fixture-paths).
+State: In progress. v0.9.6 Windows failed the valid-adoption fixture with two
+unresolved discovery links. Replace raw POSIX target spelling with pathlib
+construction; retain checks for missing, absolute and redirected links. Native
+Windows revalidation remains required.

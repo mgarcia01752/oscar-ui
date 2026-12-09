@@ -56,3 +56,8 @@ directories during local validation. This is an OSCAR-UI-specific convention.
 Environment tests must run on macOS where the temporary root can contain a
 system symlink. Resolve the fixture base before constructing HOME, XDG and
 expected paths; retain production rejection of redirected configuration paths.
+
+## PDE-R5: Native discovery-link fixture paths
+
+Construct test symlink targets using host-native path spelling while keeping
+them relative. Run the same discovery checks on Windows, macOS and Linux.

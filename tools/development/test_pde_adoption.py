@@ -29,7 +29,7 @@ class PdeAdoptionTest(unittest.TestCase):
         for provider in ('.agents', '.claude'):
             directory = self.root / provider / 'skills'
             directory.mkdir(parents=True)
-            (directory / 'example').symlink_to('../../skills/example', target_is_directory=True)
+            (directory / 'example').symlink_to(Path('..') / '..' / 'skills' / 'example', target_is_directory=True)
         self.manifest = {'source_revision': 'a' * 40, 'resources': {
             'skills/example/SKILL.md': {'sha256': self.module.digest(self.skill),
                 'source_files': {'skills/example/SKILL.md': 'b' * 64},

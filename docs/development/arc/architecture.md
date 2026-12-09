@@ -1157,3 +1157,7 @@ subordinate references in their existing directories.
 Environment fixture portability (ENV-R2): resolve the TemporaryDirectory base
 inside test setup before constructing paths. Production path guards remain
 unchanged. A symlinked TMPDIR reproduction covers the macOS system alias.
+
+PDE-R5 fixture portability: pathlib constructs relative symlink targets before
+passing them to the OS, so Windows receives native separators. Actual canonical
+skill links and validator ownership checks retain their existing contract.
